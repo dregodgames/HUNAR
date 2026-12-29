@@ -9,8 +9,87 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#10303a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:24px}.top,.sectionhead,.right{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{border-bottom:1px solid var(--line);padding:12px 0 22px}.brand{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--cyan)}.tag,.muted,.footer{color:var(--muted)}.btn{border:1px solid var(--line);background:#14232c;color:var(--text);padding:10px 15px;border-radius:10px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#041216;font-weight:800}.hero{padding:52px 0 30px;max-width:760px}.eyebrow,.subhead{color:var(--cyan);font-weight:700;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;margin:12px 0}.hero p{color:var(--muted);font-size:17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 12px 36px #0003}.role{min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.symbol{font-size:30px;color:var(--cyan)}.section{margin:28px 0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:#b8cbd3}.field input,.field select{width:100%;padding:12px;background:#091219;border:1px solid var(--line);border-radius:9px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.status,.notice{margin:12px 0;padding:11px 13px;border-radius:9px}.status{display:none}.status.ok{display:block;background:#102a22;color:#8cf0c4;border:1px solid #245b45}.status.err{display:block;background:#301719;color:#ffaaaa;border:1px solid #71363a}.notice{border:1px solid #28515a;background:#0d2229;color:#c8f8fa}.hidden{display:none!important}.pill{display:inline-block;background:#10313a;color:#8df3f5;border:1px solid #24535b;padding:4px 9px;border-radius:99px;font-size:12px;margin:3px}.small{font-size:12px}.footer{border-top:1px solid var(--line);margin-top:45px;padding:20px 0;font-size:12px}.subhead{margin:22px 0 12px;font-size:14px}
 @media(max-width:600px){.wrap{padding:16px}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:35px}}
+
+/* HUNAR animated yellow welcome intro */
+#hunarSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#ffe76b 0%,#ffd32f 58%,#f5ad18 100%);color:#24200b;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#hunarSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#hunarSplash .splash-scene{width:min(920px,96vw);height:min(680px,94vh);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#hunarSplash .splash-brand{position:absolute;top:4%;font-size:clamp(32px,7vw,62px);font-weight:1000;letter-spacing:.16em;color:#202018;text-shadow:0 3px 0 #fff2a8;animation:brandPop .8s both}
+#hunarSplash .splash-sub{position:absolute;top:16%;font-size:clamp(12px,2vw,18px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#684b0b}
+#hunarSplash .splash-art{width:min(760px,94vw);height:auto;max-height:62%;overflow:visible;margin-top:5%}
+#hunarSplash .factory{animation:factoryRise .9s .15s both;transform-origin:bottom}
+#hunarSplash .smoke{animation:smokeUp 2s infinite ease-out;transform-origin:center;opacity:0}
+#hunarSplash .smoke.s2{animation-delay:.7s}
+#hunarSplash .worker-body{animation:workerRise .75s .55s both}
+#hunarSplash .wave-arm{transform-box:fill-box;transform-origin:20% 85%;animation:waveHello .65s .9s 5 ease-in-out}
+#hunarSplash .splash-slogan{position:absolute;bottom:9%;font-size:clamp(21px,4.5vw,39px);font-weight:950;letter-spacing:.025em;text-align:center;color:#28200a;text-shadow:0 2px 0 #fff0a0;overflow:hidden}
+#hunarSplash .splash-slogan span{display:inline-block;opacity:0;transform:translateY(24px);animation:letterIn .45s forwards}
+#hunarSplash .splash-loading{position:absolute;bottom:3.5%;width:118px;height:5px;border-radius:9px;background:#8b6818aa;overflow:hidden}
+#hunarSplash .splash-loading:after{content:"";display:block;height:100%;width:42%;background:#27230f;border-radius:9px;animation:loadingRun 1.1s infinite ease-in-out}
+@keyframes brandPop{from{opacity:0;transform:translateY(-18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes factoryRise{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes workerRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes waveHello{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(35deg)}}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:.55}100%{opacity:0;transform:translateY(-42px) scale(1.35)}}
+@keyframes letterIn{to{opacity:1;transform:translateY(0)}}
+@keyframes loadingRun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#hunarSplash *,#hunarSplash *:before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
-<body><div class="wrap">
+<body>
+<div id="hunarSplash" role="status" aria-label="Welcome to HUNAR">
+ <div class="splash-scene">
+  <div class="splash-brand">HUNAR</div>
+  <div class="splash-sub">SKILLS • WORK • OPPORTUNITY</div>
+  <svg class="splash-art" viewBox="0 0 760 440" role="img" aria-label="Factory and a waving construction worker">
+   <defs>
+    <linearGradient id="factoryWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4bd"/><stop offset="1" stop-color="#e7a92b"/></linearGradient>
+    <linearGradient id="workerVest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8b19"/><stop offset="1" stop-color="#d84d0a"/></linearGradient>
+   </defs>
+   <ellipse cx="370" cy="397" rx="310" ry="23" fill="#9a6a13" opacity=".23"/>
+   <g class="factory">
+    <path d="M74 365V215l105-62 93 62v-51l95 51v-51l94 51v150Z" fill="url(#factoryWall)" stroke="#574018" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M74 215l105-62 93 62M272 215v-51l95 51v-51l94 51" fill="none" stroke="#574018" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M110 365v-83h65v83M210 365v-83h65v83M310 365v-83h65v83M410 365v-83h28v83" fill="#75501c" stroke="#574018" stroke-width="6"/>
+    <path d="M128 302h28M228 302h28M328 302h28" stroke="#ffd96a" stroke-width="6"/>
+    <path d="M410 202V74h49v128" fill="#b66d1b" stroke="#574018" stroke-width="7"/>
+    <path d="M402 75h65l-8-20h-49Z" fill="#4e3a1a" stroke="#574018" stroke-width="5"/>
+    <path class="smoke" d="M434 49c-28-19 8-30-5-45 34 11 17 25 5 45Z" fill="#fff" opacity=".8"/>
+    <path class="smoke s2" d="M450 48c-18-17 13-25 3-39 29 13 12 26-3 39Z" fill="#fff" opacity=".7"/>
+    <path d="M82 365h390" stroke="#574018" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#fff0a5" opacity=".9"><rect x="190" y="231" width="29" height="31" rx="3"/><rect x="290" y="231" width="29" height="31" rx="3"/></g>
+   </g>
+   <g class="worker-body">
+    <!-- legs and boots -->
+    <path d="M555 330l-8 54h28l20-54M606 330l12 54h28l-7-59" fill="#31506a" stroke="#222" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M544 382h37v17h-43q-8-8 6-17M616 382h35l16 17h-48q-9-6-3-17" fill="#252525"/>
+    <!-- torso / reflective safety vest -->
+    <path d="M552 211q34-24 67 0l18 120q-51 27-103 0Z" fill="url(#workerVest)" stroke="#342a18" stroke-width="7"/>
+    <path d="M574 215l-5 111M606 215l7 111" stroke="#ffe77a" stroke-width="10"/>
+    <path d="M550 270h83" stroke="#ffe77a" stroke-width="8"/>
+    <!-- neck and face -->
+    <path d="M577 193h27v27h-27Z" fill="#a96535" stroke="#342a18" stroke-width="5"/>
+    <ellipse cx="590" cy="160" rx="39" ry="47" fill="#bd7848" stroke="#342a18" stroke-width="6"/>
+    <path d="M551 151q1-45 41-48 40 3 40 48l-12-17h-57Z" fill="#242424"/>
+    <path d="M546 132q3-39 45-41 42 2 47 41Z" fill="#ffd12f" stroke="#342a18" stroke-width="7"/>
+    <path d="M539 133h108" stroke="#342a18" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="577" cy="162" r="3.5" fill="#201b15"/><circle cx="603" cy="162" r="3.5" fill="#201b15"/>
+    <path d="M580 181q12 10 23 0" fill="none" stroke="#6b351e" stroke-width="4" stroke-linecap="round"/>
+    <!-- waving arm -->
+    <g class="wave-arm">
+     <path d="M620 231q20-12 31-31l22-34 19 12-22 53q-14 27-40 30Z" fill="#bd7848" stroke="#342a18" stroke-width="7" stroke-linejoin="round"/>
+     <path d="M666 169q-5-20 4-31l7 14 5-22q7-8 9 8l4-17q8-5 8 12l7-8q9 0 5 15l-8 24q-7 15-25 17Z" fill="#bd7848" stroke="#342a18" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <!-- other arm -->
+    <path d="M552 234q-23-7-34 14l-16 42 21 9 31-38" fill="#bd7848" stroke="#342a18" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M494 286l19 9-8 16q-12 9-20-3Z" fill="#bd7848" stroke="#342a18" stroke-width="5"/>
+   </g>
+   <g fill="#342a18"><path d="M80 400h590" stroke="#342a18" stroke-width="5" stroke-linecap="round" opacity=".35"/></g>
+  </svg>
+  <div class="splash-slogan" id="hunarSlogan" aria-label="Hunar Aapki Pehchaan"></div>
+  <div class="splash-loading"></div>
+ </div>
+</div><div class="wrap">
 <header class="top"><div><div class="brand">HUNAR</div><div class="tag" data-i18n="tagline">Pehchaan Aapki — Hunar Aapka</div></div><div class="right"><select id="language" class="btn"><option value="en">English</option><option value="hi">हिन्दी</option></select><button id="logoutBtn" class="btn hidden" data-i18n="logout">Log out</button></div></header>
 <div id="setupWarning" class="notice hidden"><b>Setup required:</b> Supabase URL or publishable key is missing. Never put a secret key in this file.</div><div id="message" class="status"></div>
 <main>
@@ -41,6 +120,18 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 <div class="field"><label>Experience</label><select id="filterExperience"><option value="">All</option><option value="fresher">Fresher</option><option value="1-3">01 to 03 years</option><option value="4-6">04 to 06 years</option><option value="7-10">07 to 10 years</option><option value="10+">More than 10 years</option></select></div></div><div id="results" class="grid section"><p class="muted">Sign in as an employer to search employee profiles.</p></div></div></section>
 </main><footer class="footer">HUNAR V1 · Pehchaan Aapki — Hunar Aapka · Profile visibility is controlled by your account and database policies.</footer></div>
 <script>
+
+/* Intro screen: show for about five seconds, then reveal the existing app. */
+(function(){
+ const splashEl=document.getElementById("hunarSplash");
+ const slogan=document.getElementById("hunarSlogan");
+ const phrase="Hunar Aapki Pehchaan";
+ if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="animation-delay:'+(.85+i*.055)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.setTimeout(()=>{if(splashEl)splashEl.classList.add("hide");},reduced?1400:5000);
+ window.setTimeout(()=>{if(splashEl)splashEl.remove();},reduced?2200:5750);
+})();
+
 /* Existing Supabase project URL and publishable key kept as supplied. */
 const SUPABASE_URL="https://uxlfmuzhhkwvsxzynyiy.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_7P8P08L5F2KqQwuw3WP20Q_B1KDoPe1";
