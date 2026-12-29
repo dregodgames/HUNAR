@@ -74,6 +74,79 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 @media(hover:none){.card:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* HUNAR SIGNATURE INTRO — layered gold, graphite and warm light */
+#hunarSplash{
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(245,190,76,.19) 0%,transparent 34%),
+  radial-gradient(ellipse at 12% 88%,rgba(201,128,35,.16),transparent 34%),
+  radial-gradient(ellipse at 88% 12%,rgba(90,115,125,.18),transparent 30%),
+  linear-gradient(135deg,#101a20 0%,#1c292e 46%,#0a1116 100%);
+ color:#f8f1df;
+}
+#hunarSplash:before{
+ content:"";position:absolute;inset:-30%;z-index:-2;pointer-events:none;
+ background:conic-gradient(from 0deg at 50% 50%,transparent 0 22%,rgba(234,184,83,.08) 27%,transparent 34% 61%,rgba(255,222,151,.06) 68%,transparent 74% 100%);
+ animation:introOrbit 32s linear infinite;
+}
+#hunarSplash:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 25%,rgba(255,218,142,.07) 48%,transparent 66%);
+ transform:translateX(-100%);animation:introLightSweep 8s 1.5s ease-in-out infinite;
+}
+#hunarSplash .splash-scene{width:min(980px,96vw);height:min(720px,96vh);filter:drop-shadow(0 24px 48px #0005)}
+#hunarSplash .splash-brand{
+ top:3%;font-size:clamp(38px,8vw,76px);font-weight:1000;letter-spacing:.2em;
+ color:#f4cf7c;text-shadow:0 2px 0 #72521d,0 0 18px #f2bd4a55,0 0 48px #d59a3333;
+ animation:brandPop 1.2s cubic-bezier(.16,1,.3,1) both,introBrandGlow 4s 1.3s ease-in-out infinite;
+}
+#hunarSplash .splash-sub{top:14%;color:#e4d7b7;letter-spacing:.28em;text-shadow:0 2px 12px #000;animation:introSub .9s .35s both}
+#hunarSplash .splash-art{
+ width:min(780px,94vw);max-height:64%;margin-top:5%;
+ filter:drop-shadow(0 18px 24px #0008);
+}
+#hunarSplash .factory{animation:factoryReveal 2.4s .25s cubic-bezier(.16,1,.3,1) both;transform-origin:bottom}
+#hunarSplash .factory path[fill="url(#factoryWall)"]{filter:drop-shadow(0 0 18px #efb83b22)}
+#hunarSplash .factory rect{animation:windowGlow 3.8s 1.8s ease-in-out infinite alternate}
+#hunarSplash .smoke{filter:drop-shadow(0 0 8px #f5e7c1);animation:smokeUp 4.8s infinite ease-out}
+#hunarSplash .smoke.s2{animation-delay:1.4s}
+#hunarSplash .worker-body{animation:workerReveal 1.9s .8s cubic-bezier(.16,1,.3,1) both,workerIdle 4.5s 2.8s ease-in-out infinite}
+#hunarSplash .wave-arm{transform-box:fill-box;transform-origin:20% 85%;animation:waveHello 2.1s 2.1s 3 ease-in-out}
+#hunarSplash .splash-slogan{
+ bottom:9%;font-size:clamp(22px,4.8vw,43px);font-weight:950;letter-spacing:.015em;
+ color:#fff1c8;text-shadow:0 2px 0 #533a15,0 0 22px #e5ad4c55;
+}
+#hunarSplash .splash-slogan span{animation:letterIn .95s cubic-bezier(.16,1,.3,1) forwards}
+#hunarSplash .splash-tap{
+ bottom:2.8%;color:#201a0e;background:linear-gradient(115deg,#f5d991,#d6a744 52%,#f0cd78);
+ border:1px solid #ffe6a1;border-radius:999px;padding:12px 26px;
+ box-shadow:0 4px 0 #76531d,0 10px 30px #d7a74433,0 0 0 5px #e5b95b12;
+ animation:tapPulse 2.2s infinite ease-in-out;
+}
+#hunarSplash .splash-tap:before{content:"";position:absolute;inset:-5px;border:1px solid #f5d99188;border-radius:inherit;animation:tapRing 2.2s infinite ease-out;pointer-events:none}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+@keyframes introLightSweep{0%,18%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@keyframes introBrandGlow{0%,100%{text-shadow:0 2px 0 #72521d,0 0 18px #f2bd4a55,0 0 48px #d59a3333}50%{text-shadow:0 2px 0 #72521d,0 0 28px #f2bd4a99,0 0 70px #d59a3366}}
+@keyframes introSub{from{opacity:0;transform:translateY(-9px);letter-spacing:.42em}to{opacity:1;transform:none;letter-spacing:.28em}}
+@keyframes factoryReveal{0%{opacity:0;transform:translateY(54px) scale(.88)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes workerReveal{0%{opacity:0;transform:translate(32px,42px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes workerIdle{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes windowGlow{from{opacity:.58}to{opacity:1}}
+@keyframes tapRing{0%{transform:scale(.9);opacity:.65}100%{transform:scale(1.28);opacity:0}}
+@media(max-width:600px){
+ #hunarSplash .splash-scene{height:92vh}
+ #hunarSplash .splash-brand{top:5%;letter-spacing:.14em}
+ #hunarSplash .splash-sub{top:15%;letter-spacing:.14em}
+ #hunarSplash .splash-art{width:96vw;max-height:58%;margin-top:8%}
+ #hunarSplash .splash-slogan{bottom:10%;width:94%;line-height:1.2}
+ #hunarSplash .splash-tap{bottom:3%;padding:11px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+ #hunarSplash:before,#hunarSplash:after{animation:none}
+ #hunarSplash .splash-brand,#hunarSplash .splash-sub,#hunarSplash .factory,#hunarSplash .worker-body,#hunarSplash .wave-arm,#hunarSplash .splash-slogan span,#hunarSplash .splash-tap{animation:none;opacity:1;transform:none}
+}
+
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
