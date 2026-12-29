@@ -287,13 +287,26 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 }
 #hunarSplash .splash-slogan span[style*="animation-delay"]{animation-delay:inherit !important}
 
+
+/* FINAL SPLASH DETAILS: animated headline + worker tool */
+#hunarSplash .tool-arm{transform-box:fill-box;transform-origin:8% 18%;animation:hunarToolLift 2.8s 1.8s ease-in-out infinite !important}
+#hunarSplash .splash-slogan span{animation-name:hunarLetterBounce !important;animation-duration:.78s !important;animation-timing-function:cubic-bezier(.16,1,.3,1) !important;animation-fill-mode:both !important;animation-delay:var(--letter-delay,0s) !important}
+@keyframes hunarLetterBounce{
+ 0%{opacity:0;transform:translateY(38px) scale(.65) rotate(-9deg);filter:blur(8px)}
+ 65%{opacity:1;transform:translateY(-8px) scale(1.14) rotate(2deg);filter:blur(0)}
+ 84%{transform:translateY(2px) scale(.96) rotate(-1deg)}
+ 100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}
+}
+@keyframes hunarToolLift{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#hunarSplash .tool-arm,#hunarSplash .splash-slogan span{animation:none !important;opacity:1;transform:none;filter:none}}
+
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
  <div class="splash-scene">
   <div class="splash-brand">HUNAR</div>
   <div class="splash-sub">SKILLS • WORK • OPPORTUNITY</div>
-  <svg class="splash-art" viewBox="0 0 760 440" role="img" aria-label="Factory and a waving construction worker">
+  <svg class="splash-art" viewBox="0 0 760 440" role="img" aria-label="Factory and a construction worker holding a spanner tool">
    <defs>
     <linearGradient id="factoryWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4bd"/><stop offset="1" stop-color="#e7a92b"/></linearGradient>
     <linearGradient id="workerVest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8b19"/><stop offset="1" stop-color="#d84d0a"/></linearGradient>
@@ -327,10 +340,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
     <path d="M539 133h108" stroke="#342a18" stroke-width="9" stroke-linecap="round"/>
     <circle cx="577" cy="162" r="3.5" fill="#201b15"/><circle cx="603" cy="162" r="3.5" fill="#201b15"/>
     <path d="M580 181q12 10 23 0" fill="none" stroke="#6b351e" stroke-width="4" stroke-linecap="round"/>
-    <!-- waving arm -->
-    <g class="wave-arm">
-     <path d="M620 231q20-12 31-31l22-34 19 12-22 53q-14 27-40 30Z" fill="#bd7848" stroke="#342a18" stroke-width="7" stroke-linejoin="round"/>
-     <path d="M666 169q-5-20 4-31l7 14 5-22q7-8 9 8l4-17q8-5 8 12l7-8q9 0 5 15l-8 24q-7 15-25 17Z" fill="#bd7848" stroke="#342a18" stroke-width="6" stroke-linejoin="round"/>
+    <!-- right arm holding a large spanner/tool -->
+    <g class="tool-arm">
+     <path d="M620 232q25-15 35-38l12-26 21 10-10 39q-10 31-39 43Z" fill="#bd7848" stroke="#342a18" stroke-width="7" stroke-linejoin="round"/>
+     <path d="M654 181q-4-12 5-20l9 8 5-14q7-5 11 7l8-8q8 1 7 11l-5 18q-9 13-25 12Z" fill="#bd7848" stroke="#342a18" stroke-width="6" stroke-linejoin="round"/>
+     <path d="M680 181l18-68" stroke="#343a40" stroke-width="13" stroke-linecap="round"/>
+     <path d="M698 113l-2-22q-1-12 10-15 10 1 9 12l-1 12 13-4q12-3 15 7-1 10-12 12l-24 5Z" fill="#c8d0d5" stroke="#343a40" stroke-width="6" stroke-linejoin="round"/>
+     <path d="M680 181l18-68" stroke="#e6edf0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
     </g>
     <!-- other arm -->
     <path d="M552 234q-23-7-34 14l-16 42 21 9 31-38" fill="#bd7848" stroke="#342a18" stroke-width="7" stroke-linejoin="round"/>
@@ -379,7 +395,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
  const splashEl=document.getElementById("hunarSplash");
  const slogan=document.getElementById("hunarSlogan");
  const phrase="Hunar Aapki Pehchaan";
- if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="animation-delay:'+(1.15+i*.065)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
+ if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="--letter-delay:'+(1.1+i*.11)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
  if(!splashEl)return;
  let continued=false;
  function continueToLogin(){
