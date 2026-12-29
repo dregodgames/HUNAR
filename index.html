@@ -11,7 +11,7 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 @media(max-width:600px){.wrap{padding:16px}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:35px}}
 
 /* HUNAR animated yellow welcome intro */
-#hunarSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#ffe76b 0%,#ffd32f 58%,#f5ad18 100%);color:#24200b;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#hunarSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#fffdf4 0%,#f6f0df 46%,transparent 74%),linear-gradient(145deg,#eee8d9 0%,#ded4bd 100%);color:#24200b;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
 #hunarSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 #hunarSplash .splash-scene{width:min(920px,96vw);height:min(680px,94vh);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #hunarSplash .splash-brand{position:absolute;top:4%;font-size:clamp(32px,7vw,62px);font-weight:1000;letter-spacing:.16em;color:#202018;text-shadow:0 3px 0 #fff2a8;animation:brandPop .8s both}
@@ -36,6 +36,43 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 @keyframes loadingRun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @keyframes tapPulse{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.045);opacity:1}}
 @media(prefers-reduced-motion:reduce){#hunarSplash *,#hunarSplash *:before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* HUNAR PREMIUM MOTION SYSTEM */
+:root{--bg:#0b0f12;--panel:#141a1e;--panel2:#1a2226;--line:#303a3e;--cyan:#d7ad55;--text:#f4f2eb;--muted:#a5adb0;--ease:cubic-bezier(.22,.8,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{background:radial-gradient(ellipse at 8% 4%,#d7ad551a,transparent 31%),radial-gradient(ellipse at 94% 38%,#7d918f14,transparent 32%),linear-gradient(145deg,#0b0f12,#101619 55%,#0c1114);background-attachment:fixed}
+::selection{background:#d7ad55;color:#171713}
+.wrap{animation:appArrive .85s var(--ease) both}
+.top{position:relative}.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#d7ad5577,transparent)}
+.brand{color:#e0bd72;text-shadow:0 0 24px #d7ad5522;transition:letter-spacing .35s var(--ease),text-shadow .35s}.brand:hover{letter-spacing:5px;text-shadow:0 0 28px #d7ad5577}
+.tag,.muted,.footer{color:#a5adb0}.eyebrow,.subhead{color:#e0bd72}
+.hero{animation:heroEnter .9s .08s var(--ease) both}.hero h1{letter-spacing:-.045em;text-wrap:balance}.hero p{max-width:680px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1d272bf7,#11181cfa);border:1px solid #354146;border-radius:20px;box-shadow:0 16px 42px #0003,inset 0 1px 0 #ffffff08;transition:transform .38s var(--ease),border-color .38s,box-shadow .38s;animation:cardArrive .65s var(--ease) both}
+.card:before{content:"";position:absolute;inset:0 auto 0 -130%;width:70%;background:linear-gradient(105deg,transparent,#ffffff0e,transparent);transform:skewX(-18deg);transition:left .75s var(--ease);pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:#b8944e;box-shadow:0 22px 54px #0005,0 0 0 1px #d7ad5518}.card:hover:before{left:150%}
+.role{min-height:210px}.role .symbol{color:#e0bd72;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border:1px solid #d7ad5544;border-radius:16px;background:linear-gradient(145deg,#d7ad5520,#d7ad5508);transition:transform .4s var(--ease),background .4s}.role:hover .symbol{transform:translateY(-3px) rotate(-5deg);background:#d7ad552b}
+.btn{position:relative;isolation:isolate;overflow:hidden;border:1px solid #414b4e;background:linear-gradient(145deg,#202a2e,#172025);color:#f4f2eb;padding:11px 17px;border-radius:12px;font-weight:650;box-shadow:0 3px 0 #080c0e;transition:transform .2s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.btn:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 75%);transform:translateX(-130%);transition:transform .65s var(--ease)}
+.btn:hover{transform:translateY(-2px);border-color:#d7ad55;box-shadow:0 6px 16px #0004,0 0 0 1px #d7ad5518}.btn:hover:before{transform:translateX(130%)}.btn:active{transform:translateY(1px) scale(.975);box-shadow:0 1px 0 #080c0e}
+.btn.primary{color:#211b0d;border-color:#d8b45f;background:linear-gradient(120deg,#e7ca83,#c99d43 58%,#e2c276);box-shadow:0 4px 0 #80632c,0 8px 22px #d7ad551b}.btn.primary:hover{background:linear-gradient(120deg,#f0d99f,#d7ad55 58%,#edd28b);box-shadow:0 6px 0 #80632c,0 13px 26px #d7ad5530}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c779;outline-offset:3px}
+.field label{color:#c5c8c3;font-weight:600;transition:color .2s}.field:focus-within label{color:#e4c779}
+.field input,.field select{background:linear-gradient(145deg,#0d1418,#111a1e);border:1px solid #39464a;border-radius:11px;color:#f4f2eb;min-height:45px;padding:12px 13px;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+.field input:hover,.field select:hover{border-color:#77817e}.field input:focus,.field select:focus{border-color:#d7ad55;box-shadow:0 0 0 3px #d7ad5520,0 8px 22px #0002;background:#111a1e;transform:translateY(-1px)}.field input::placeholder{color:#7e898c}
+.section{animation:sectionEnter .55s var(--ease) both}.sectionhead h2{letter-spacing:-.025em}
+.pill{background:#d7ad5518;color:#f0d99f;border:1px solid #d7ad5544;transition:transform .2s,background .2s}.pill:hover{transform:translateY(-2px);background:#d7ad552b}
+.notice{border-color:#77623b;background:#292417;color:#f1dfb6}.status{border-radius:12px;animation:statusEnter .35s var(--ease) both}.status.ok{background:#14271f;color:#a6e3bf;border-color:#315c43}.status.err{background:#2b1919;color:#ffc0b8;border-color:#71403c}
+.footer{border-image:linear-gradient(90deg,transparent,#6f603f,transparent) 1}
+#results .card{animation:cardArrive .5s var(--ease) both}#results .card:nth-child(2){animation-delay:.05s}#results .card:nth-child(3){animation-delay:.1s}#results .card:nth-child(4){animation-delay:.15s}#results .card h3{color:#f0d99f;margin-top:0}
+#hunarSplash{background:radial-gradient(ellipse at 50% 28%,#fffdf4 0%,#f6f0df 46%,transparent 74%),linear-gradient(145deg,#eee8d9,#ded4bd);color:#25251f}
+#hunarSplash .splash-brand{color:#24251f;text-shadow:0 2px 0 #fff9,0 10px 28px #00000012}#hunarSplash .splash-sub{color:#80632c}#hunarSplash .splash-slogan{color:#29271f;text-shadow:0 2px 0 #fff9}
+#hunarSplash .splash-tap{color:#302716;background:linear-gradient(120deg,#f2dfad,#d8b65f);border:1px solid #a88643;box-shadow:0 4px 0 #9a7736,0 10px 28px #76571c22}
+#hunarSplash .splash-tap:hover{transform:translateY(-2px);filter:brightness(1.04)}
+@keyframes appArrive{from{opacity:0}to{opacity:1}}@keyframes heroEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes cardArrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes sectionEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes statusEnter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.wrap{padding:16px}.card{border-radius:17px}.btn{min-height:43px}.hero{padding-top:34px}}
+@media(hover:none){.card:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 </style></head>
 <body>
