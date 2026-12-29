@@ -55,7 +55,7 @@ function clearMsg(){$("message").className="status";$("message").textContent=""}
 function show(id){["welcome","employeeAuth","employerAuth","profileSection","searchSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id));clearMsg()}
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;e.textContent=translations[lang][k]||translations.en[k]||k})}
 function initSkills(){$("skills").innerHTML='<option value="">Select</option>'+SKILLS.map(s=>`<option>${s}</option>`).join("");$("filterSkill").innerHTML='<option value="">All skills</option>'+SKILLS.map(s=>`<option>${s}</option>`).join("")}
-function updateRoleFields(){const emp=currentRole==="employee";$("employeeFields").classList.toggle("hidden",!emp);$("employerFields").classList.toggle("hidden",emp);$("companyWrap").classList.toggle("hidden",!emp||$("experienceType").value==="fresher");$("otherEducationWrap").classList.toggle("hidden",$("education").value!=="Other")}
+function updateRoleFields(){const emp=currentRole==="employee";$("employeeFields").classList.toggle("hidden",!emp);$("employerFields").classList.toggle("hidden",emp);$("fullName").required=emp;$("companyWrap").classList.toggle("hidden",!emp||$("experienceType").value==="fresher");$("otherEducationWrap").classList.toggle("hidden",$("education").value!=="Other")}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function auth(role,mode){
  const email=$(role==="employee"?"empEmail":"erEmail").value.trim(),password=$(role==="employee"?"empPassword":"erPassword").value;
