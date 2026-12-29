@@ -147,6 +147,41 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
  #hunarSplash .splash-brand,#hunarSplash .splash-sub,#hunarSplash .factory,#hunarSplash .worker-body,#hunarSplash .wave-arm,#hunarSplash .splash-slogan span,#hunarSplash .splash-tap{animation:none;opacity:1;transform:none}
 }
 
+
+/* HIGH-CONTRAST YELLOW INTRO */
+#hunarSplash{
+ background:
+  radial-gradient(ellipse at 50% 55%,#ffe36b 0%,#f7c52e 34%,#d99013 72%,#9b5b0b 100%) !important;
+ color:#17130a !important;
+}
+#hunarSplash:before{
+ background:radial-gradient(ellipse at 50% 48%,#fff4a8aa 0%,#ffd43b55 38%,transparent 70%) !important;
+}
+#hunarSplash:after{
+ background:linear-gradient(115deg,transparent 18%,#fff8d899 48%,transparent 75%) !important;
+}
+#hunarSplash .splash-brand{
+ color:#fff9d9 !important;
+ text-shadow:0 3px 0 #80500b,0 0 18px #fff2a8,0 0 44px #8d5100 !important;
+}
+#hunarSplash .splash-sub{
+ color:#382307 !important;
+ text-shadow:0 1px 8px #fff2b0 !important;
+}
+#hunarSplash .splash-art{
+ filter:drop-shadow(0 18px 25px #57340088) saturate(1.35) contrast(1.08) !important;
+}
+#hunarSplash .splash-slogan{
+ color:#fffbe9 !important;
+ text-shadow:0 3px 0 #70420a,0 0 20px #7b4800cc !important;
+}
+#hunarSplash .splash-tap{
+ color:#241500 !important;
+ background:linear-gradient(115deg,#fff2a8,#ffdc48 48%,#f4ad16) !important;
+ border:2px solid #fff3b2 !important;
+ box-shadow:0 5px 0 #89520b,0 12px 32px #71400066,0 0 0 6px #fff1a833 !important;
+}
+
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
