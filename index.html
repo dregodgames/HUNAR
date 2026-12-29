@@ -300,6 +300,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 @keyframes hunarToolLift{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){#hunarSplash .tool-arm,#hunarSplash .splash-slogan span{animation:none !important;opacity:1;transform:none;filter:none}}
 
+
+/* HUNAR entry headline: animated left-to-right writing reveal */
+#hunarSplash .splash-slogan{width:min(92vw,760px)!important;white-space:nowrap!important;overflow:hidden!important;left:50%!important;transform:translateX(-50%)!important;text-align:left!important;color:#2b2108!important;font-size:clamp(19px,4.6vw,42px)!important;font-weight:950!important;letter-spacing:.035em!important;line-height:1.25!important;text-shadow:0 2px 0 #fff2a8,0 0 14px #fff2a8,0 0 26px #d78b00!important;}
+#hunarSplash .splash-slogan.write-on{clip-path:inset(0 100% 0 0);animation:hunarWriteLine 3.4s steps(20,end) 1.25s forwards!important;}
+@keyframes hunarWriteLine{0%{clip-path:inset(0 100% 0 0);filter:brightness(1.4)}100%{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+#hunarSplash .tool-arm{transform-box:fill-box!important;transform-origin:8% 18%!important;animation:hunarToolLift 2.4s 1.4s ease-in-out infinite!important;}
+@media(max-width:520px){#hunarSplash .splash-slogan{font-size:clamp(15px,4.4vw,23px)!important;letter-spacing:.015em!important}}
+@media(prefers-reduced-motion:reduce){#hunarSplash .splash-slogan.write-on{animation:none!important;clip-path:none!important}#hunarSplash .tool-arm{animation:none!important}}
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
@@ -394,8 +402,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 (function(){
  const splashEl=document.getElementById("hunarSplash");
  const slogan=document.getElementById("hunarSlogan");
- const phrase="Hunar Aapki Pehchaan";
- if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="--letter-delay:'+(1.1+i*.11)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
+ const phrase="HUNAR APKI PEHCHAAN";
+ if(slogan){slogan.textContent=phrase;slogan.setAttribute("aria-label",phrase);slogan.classList.add("write-on");}
  if(!splashEl)return;
  let continued=false;
  function continueToLogin(){
