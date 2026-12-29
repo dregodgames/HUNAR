@@ -17,13 +17,13 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 #hunarSplash .splash-brand{position:absolute;top:4%;font-size:clamp(32px,7vw,62px);font-weight:1000;letter-spacing:.16em;color:#202018;text-shadow:0 3px 0 #fff2a8;animation:brandPop .8s both}
 #hunarSplash .splash-sub{position:absolute;top:16%;font-size:clamp(12px,2vw,18px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#684b0b}
 #hunarSplash .splash-art{width:min(760px,94vw);height:auto;max-height:62%;overflow:visible;margin-top:5%}
-#hunarSplash .factory{animation:factoryRise .9s .15s both;transform-origin:bottom}
-#hunarSplash .smoke{animation:smokeUp 2s infinite ease-out;transform-origin:center;opacity:0}
+#hunarSplash .factory{animation:factoryRise 1.7s .25s both;transform-origin:bottom}
+#hunarSplash .smoke{animation:smokeUp 3.4s infinite ease-out;transform-origin:center;opacity:0}
 #hunarSplash .smoke.s2{animation-delay:.7s}
-#hunarSplash .worker-body{animation:workerRise .75s .55s both}
-#hunarSplash .wave-arm{transform-box:fill-box;transform-origin:20% 85%;animation:waveHello .65s .9s 5 ease-in-out}
+#hunarSplash .worker-body{animation:workerRise 1.45s .8s both}
+#hunarSplash .wave-arm{transform-box:fill-box;transform-origin:20% 85%;animation:waveHello 1.25s 1.7s 4 ease-in-out}
 #hunarSplash .splash-slogan{position:absolute;bottom:9%;font-size:clamp(21px,4.5vw,39px);font-weight:950;letter-spacing:.025em;text-align:center;color:#28200a;text-shadow:0 2px 0 #fff0a0;overflow:hidden}
-#hunarSplash .splash-slogan span{display:inline-block;opacity:0;transform:translateY(24px);animation:letterIn .45s forwards}
+#hunarSplash .splash-slogan span{display:inline-block;opacity:0;transform:translateY(24px);animation:letterIn .85s forwards}
 #hunarSplash .splash-loading{position:absolute;bottom:3.5%;width:118px;height:5px;border-radius:9px;background:#8b6818aa;overflow:hidden}
 #hunarSplash .splash-loading:after{content:"";display:block;height:100%;width:42%;background:#27230f;border-radius:9px;animation:loadingRun 1.1s infinite ease-in-out}
 @keyframes brandPop{from{opacity:0;transform:translateY(-18px) scale(.92)}to{opacity:1;transform:none}}
@@ -126,10 +126,10 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
  const splashEl=document.getElementById("hunarSplash");
  const slogan=document.getElementById("hunarSlogan");
  const phrase="Hunar Aapki Pehchaan";
- if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="animation-delay:'+(.85+i*.055)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
+ if(slogan)slogan.innerHTML=Array.from(phrase).map((ch,i)=>'<span style="animation-delay:'+(1.5+i*.09)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- window.setTimeout(()=>{if(splashEl)splashEl.classList.add("hide");},reduced?1400:5000);
- window.setTimeout(()=>{if(splashEl)splashEl.remove();},reduced?2200:5750);
+ window.setTimeout(()=>{if(splashEl)splashEl.classList.add("hide");},reduced?1800:7500);
+ window.setTimeout(()=>{if(splashEl)splashEl.remove();},reduced?2600:8300);
 })();
 
 /* Existing Supabase project URL and publishable key kept as supplied. */
