@@ -378,6 +378,22 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 }
 @keyframes gifEntryAppear{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#hunarSplash .splash-photo{animation:none!important}}
+/* Show the exact uploaded PNG artwork without recoloring or dark overlay */
+.role-illustration{
+ width:88px!important;height:88px!important;
+ display:grid!important;place-items:center!important;
+ padding:5px!important;box-sizing:border-box!important;
+ border-radius:12px!important;
+ background:#ffffff!important;
+ border:1px solid #d7d7d7!important;
+ box-shadow:0 3px 12px #0002!important;
+ overflow:hidden!important;
+}
+.role-illustration .role-icon-image{
+ width:100%!important;height:100%!important;
+ object-fit:contain!important;display:block!important;
+ filter:none!important;mix-blend-mode:normal!important;
+}
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
