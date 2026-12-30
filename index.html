@@ -337,13 +337,46 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e4c
 #hunarSplash .splash-photo{display:block!important;object-fit:contain!important;width:min(94vw,680px)!important;height:auto!important;max-height:55vh!important;margin:0 auto!important;border:0!important;filter:drop-shadow(0 12px 20px rgba(75,45,0,.22))!important;animation:photoArrive 1.6s cubic-bezier(.2,.8,.2,1) .25s both!important}
 @keyframes photoArrive{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){#hunarSplash .splash-photo{width:96vw!important;max-height:51vh!important}}
+
+/* HUNAR GIF ENTRY — full screen */
+#hunarSplash{
+ background:#ffdf00!important;
+ color:#241900!important;
+}
+#hunarSplash .splash-scene{
+ width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ filter:none!important;
+}
+#hunarSplash .splash-brand,
+#hunarSplash .splash-sub,
+#hunarSplash .splash-slogan{display:none!important}
+#hunarSplash .splash-photo{
+ display:block!important;
+ width:min(100vw,100vh)!important;
+ height:min(100vw,100vh)!important;
+ max-width:100vw!important;max-height:100vh!important;
+ object-fit:contain!important;
+ margin:0!important;border:0!important;border-radius:0!important;
+ filter:none!important;
+ animation:gifEntryAppear 1s ease-out both!important;
+}
+#hunarSplash .splash-tap{
+ bottom:max(18px,env(safe-area-inset-bottom))!important;
+ z-index:3!important;
+ background:rgba(255,255,255,.88)!important;
+ color:#392700!important;border:2px solid #805900!important;
+ box-shadow:0 5px 0 rgba(90,55,0,.3)!important;
+}
+@keyframes gifEntryAppear{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#hunarSplash .splash-photo{animation:none!important}}
 </style></head>
 <body>
 <div id="hunarSplash" role="button" tabindex="0" aria-label="Tap to continue to HUNAR login" title="Tap to continue">
  <div class="splash-scene">
   <div class="splash-brand">HUNAR</div>
   <div class="splash-sub">SKILLS • WORK • OPPORTUNITY</div>
-  <img class="splash-art splash-photo" src="./hunar-entry-3d.jpg" alt="3D construction worker in a yellow factory scene">
+  <img class="splash-art splash-photo" src="./Animated%20HUNAR%20Title%20Reveal%20(1.25x).gif" alt="Animated HUNAR title reveal with yellow factory and construction worker">
   <div class="splash-slogan" id="hunarSlogan" aria-label="Hunar Aapki Pehchaan"></div>
   <div class="splash-tap" id="hunarTapHint">TAP TO CONTINUE</div>
   <div class="splash-loading"></div>
