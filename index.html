@@ -507,7 +507,7 @@ async function saveProfile(e){
 async function searchEmployees(){
  if(!currentUser)return;
  try{
-  let q=sb.from("profiles").select("id,full_name,education,experience_range,companies,skills,employee_details,location,profile_photo_url").eq("role","employee").eq("profile_completed",true).order("created_at",{ascending:false}).limit(100);
+  let q=sb.from("profiles").select("id,full_name,education,experience_range,companies,skills,location,profile_photo_url").eq("role","employee").eq("profile_completed",true).order("created_at",{ascending:false}).limit(100);
   const skill=$("filterSkill").value,exp=$("filterExperience").value,term=$("searchText").value.trim();
   if(skill)q=q.contains("skills",[skill]);if(exp)q=q.eq("experience_range",exp);if(term)q=q.ilike("full_name",`%${term}%`);
   const {data,error}=await q;if(error)throw error;
@@ -518,7 +518,7 @@ async function searchEmployees(){
    <div>${EXP[p.experience_range]||"Experience not added"}</div>
    <div>${(p.skills||[]).map(s=>`<span class="pill">${escapeHtml(s)}</span>`).join("")}</div>
    <div class="muted small">${escapeHtml((p.companies||[]).join(", "))}</div>
-   <div class="muted small">Work place: ${escapeHtml(p.employee_details?.work_place_city||p.location||"Not added")}</div>
+   <div class="muted small">Work place: ${escapeHtml(p.location||"Not added")}</div>
   </article>`).join(""):'<p class="muted">No completed employee profiles found.</p>';
  }catch(e){$("results").textContent="Could not load directory: "+e.message}
 }
