@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "hunar-logo.webp"
       - "hunar-logo.svg"
+      - "hunar-logo.png"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
