@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a0"/><stop offset=".42" stop-color="#ffd21a"/><stop offset="1" stop-color="#c47a00"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ca8b6"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="86" fill="#050607"/>
+<circle cx="256" cy="245" r="221" fill="#11100a" stroke="url(#gold)" stroke-width="12" filter="url(#glow)"/>
+<circle cx="256" cy="245" r="197" fill="#17140a" stroke="#8e6500" stroke-width="5"/>
+<path d="M80 294V203l51-26 42 18 42-45 41 19 43-20 45 29 39-10 48 35v91z" fill="url(#gold)" opacity=".18"/>
+<path d="M104 297v-77l54-28v28l44-43v120M206 297v-83l44-25 26 17v91M280 297v-69l50-28v97M339 297v-51l45-23v74" fill="#08090a" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<g fill="#ffd21a"><path d="M124 238h17v18h-17zM151 238h17v18h-17zM215 238h17v18h-17zM244 238h17v18h-17zM292 244h17v18h-17zM322 244h17v18h-17z"/></g>
+<path d="M173 119q-10-22 9-36 17-13 33 0 10-22 31-13 18-17 34-1 20-13 35 6" fill="none" stroke="#ffd21a" stroke-width="13" stroke-linecap="round"/>
+<g stroke="#ffd21a" stroke-width="9" stroke-linejoin="round" fill="#101216">
+ <path d="M62 335q7-78 70-91l43 24 29 68z"/>
+ <path d="M450 335q-7-78-70-91l-43 24-29 68z"/>
+ <path d="M101 228q-8-41 30-53 37-4 45 34l-11 17h-64z"/>
+ <path d="M337 211q3-42 42-43 39 7 36 48l-18 20h-42z"/>
+</g>
+<path d="M105 202h73M344 199h69" stroke="url(#silver)" stroke-width="10" stroke-linecap="round"/>
+<path d="M185 315l42-30q20-14 36 2l18 16 25-13q15-8 26 6l-20 38q-12 22-36 17l-29-9-32 18z" fill="url(#silver)" stroke="#050607" stroke-width="10" stroke-linejoin="round"/>
+<path d="M222 314l25-16q10-6 19 2l23 20m-34-3 24 22m-6-34 23 24" fill="none" stroke="#16191d" stroke-width="9" stroke-linecap="round"/>
+<path d="M54 351q202-38 404 0v87H54z" fill="#050607" stroke="url(#gold)" stroke-width="9"/>
+<text x="256" y="411" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" letter-spacing="-4" fill="url(#silver)" stroke="#08090b" stroke-width="3" paint-order="stroke">HUNAR</text>
+<path d="M113 448h286" stroke="#ffd21a" stroke-width="5" stroke-linecap="round"/>
+</svg>
