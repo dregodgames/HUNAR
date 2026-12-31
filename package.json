@@ -4,7 +4,7 @@
   "private": true,
   "description": "HUNAR Android app wrapper",
   "scripts": {
-    "build:web": "node -e \"const fs=require('fs');const path=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of fs.readdirSync('.'))if(/\\\\.(html|png|jpe?g|webp|gif|svg|woff2?)$/i.test(f)&&fs.statSync(f).isFile())fs.copyFileSync(f,path.join('www',f));if(!fs.existsSync('www/index.html'))throw new Error('index.html missing')\"",
+    "build:web": "node -e \"const fs=require('fs');const path=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of fs.readdirSync('.'))if(['.html','.png','.jpg','.jpeg','.webp','.gif','.svg','.woff','.woff2'].includes(path.extname(f).toLowerCase())&&fs.statSync(f).isFile())fs.copyFileSync(f,path.join('www',f));if(!fs.existsSync('www/index.html'))throw new Error('index.html missing')\"",
     "build:android": "npm run build:web && cap sync android"
   },
   "dependencies": {
